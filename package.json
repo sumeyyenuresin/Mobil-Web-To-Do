@@ -1,0 +1,32 @@
+{
+  "name": "gorev-yonetimi-todo",
+  "version": "1.0.0",
+  "description": "Gelişmiş Görev Yönetimi (To-Do) Uygulaması - Önceliklendirme, etiketleme, filtreleme ve hatırlatıcı özellikleri ile",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "setup": "npm install && node backend/setup.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "todo",
+    "task-management",
+    "javascript",
+    "sqlite",
+    "nodejs",
+    "express"
+  ],
+  "author": "Sümeyyenur Esin",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}

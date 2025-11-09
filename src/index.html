@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Görev Yönetimi - Gelişmiş To-Do Uygulaması</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="container">
+                <h1 class="app-title">
+                    <i class="fas fa-tasks"></i>
+                    Görev Yönetimi
+                </h1>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" title="Tema Değiştir">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="stats-btn" id="statsBtn" title="İstatistikler">
+                        <i class="fas fa-chart-bar"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Controls Section -->
+                <section class="controls-section">
+                    <div class="control-group">
+                        <!-- Add Task Button -->
+                        <button class="btn btn-primary add-task-btn" id="addTaskBtn">
+                            <i class="fas fa-plus"></i>
+                            Yeni Görev Ekle
+                        </button>
+                        
+                        <!-- Search -->
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchInput" placeholder="Görevlerde ara...">
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="filters-section">
+                        <div class="filter-group">
+                            <label for="statusFilter">Durum:</label>
+                            <select id="statusFilter" class="filter-select">
+                                <option value="">Tümü</option>
+                                <option value="pending">Beklemede</option>
+                                <option value="in-progress">Devam Ediyor</option>
+                                <option value="completed">Tamamlandı</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="priorityFilter">Öncelik:</label>
+                            <select id="priorityFilter" class="filter-select">
+                                <option value="">Tümü</option>
+                                <option value="1">Yüksek</option>
+                                <option value="2">Orta</option>
+                                <option value="3">Düşük</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="categoryFilter">Kategori:</label>
+                            <select id="categoryFilter" class="filter-select">
+                                <option value="">Tümü</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label for="dueDateFilter">Bitiş Tarihi:</label>
+                            <input type="date" id="dueDateFilter" class="filter-select">
+                        </div>
+
+                        <button class="btn btn-secondary clear-filters" id="clearFilters">
+                            <i class="fas fa-times"></i>
+                            Filtreleri Temizle
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Task Stats -->
+                <section class="stats-section" id="statsSection">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="totalTasks">0</h3>
+                                <p>Toplam Görev</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon pending">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="pendingTasks">0</h3>
+                                <p>Beklemede</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon progress">
+                                <i class="fas fa-spinner"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="inProgressTasks">0</h3>
+                                <p>Devam Ediyor</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon completed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="completedTasks">0</h3>
+                                <p>Tamamlandı</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Tasks Section -->
+                <section class="tasks-section">
+                    <div class="section-header">
+                        <h2>Görevler</h2>
+                        <div class="view-toggle">
+                            <button class="view-btn active" data-view="grid" title="Izgara Görünümü">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button class="view-btn" data-view="list" title="Liste Görünümü">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tasks Container -->
+                    <div class="tasks-container" id="tasksContainer">
+                        <!-- Tasks will be loaded here -->
+                        <div class="no-tasks" id="noTasks" style="display: none;">
+                            <i class="fas fa-clipboard-list"></i>
+                            <h3>Henüz görev yok</h3>
+                            <p>İlk görevinizi eklemek için "Yeni Görev Ekle" butonuna tıklayın.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Task Modal -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Yeni Görev Ekle</h2>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="taskForm" class="modal-body">
+                <div class="form-group">
+                    <label for="taskTitle">Görev Başlığı *</label>
+                    <input type="text" id="taskTitle" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskDescription">Açıklama</label>
+                    <textarea id="taskDescription" name="description" rows="3"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskPriority">Öncelik</label>
+                        <select id="taskPriority" name="priority">
+                            <option value="3">Düşük</option>
+                            <option value="2" selected>Orta</option>
+                            <option value="1">Yüksek</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskStatus">Durum</label>
+                        <select id="taskStatus" name="status">
+                            <option value="pending">Beklemede</option>
+                            <option value="in-progress">Devam Ediyor</option>
+                            <option value="completed">Tamamlandı</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskCategory">Kategori</label>
+                        <select id="taskCategory" name="category_id">
+                            <option value="">Kategori Seçin</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="taskDueDate">Bitiş Tarihi</label>
+                        <input type="datetime-local" id="taskDueDate" name="due_date">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="taskReminderDate">Hatırlatıcı</label>
+                    <input type="datetime-local" id="taskReminderDate" name="reminder_date">
+                </div>
+
+                <div class="form-group">
+                    <label>Etiketler</label>
+                    <div class="tags-container" id="tagsContainer">
+                        <!-- Tags will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">İptal</button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Category/Tag Management Modal -->
+    <div class="modal" id="managementModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="managementTitle">Kategori/Etiket Yönetimi</h2>
+                <button class="modal-close" id="managementClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="categories">Kategoriler</button>
+                    <button class="tab-btn" data-tab="tags">Etiketler</button>
+                </div>
+                
+                <div class="tab-content">
+                    <div class="tab-panel active" id="categories-panel">
+                        <!-- Categories management -->
+                    </div>
+                    <div class="tab-panel" id="tags-panel">
+                        <!-- Tags management -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="../assets/js/app.js"></script>
+</body>
+</html>
